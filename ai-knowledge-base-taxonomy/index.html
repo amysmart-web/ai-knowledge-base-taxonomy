@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Knowledge Base Taxonomy: Test Reader Labels</title>
+<meta name="description" content="Test the category labels of a fictional AI knowledge base taxonomy against reader questions, using a prompt log, a misroute count and fixes.">
+<link rel="canonical" href="https://ai-knowledge-base-taxonomy.onrender.com/ai-knowledge-base-taxonomy/">
+<style>
+:root{color-scheme:light;--text:#17242b;--muted:#42555d;--primary:#134c51;--paper:#fbfcfa;--line:#cbd9d5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:1.04rem/1.65 system-ui,sans-serif}
+article{max-width:48rem;margin:auto;padding:3rem clamp(1.15rem,4vw,2.7rem)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3.55rem);margin:0 0 .4em}
+h2{font-size:clamp(1.5rem,4vw,2rem);margin:1.6em 0 .45em}
+h1+p{color:var(--muted);font-size:.92em}
+a{color:var(--primary);text-underline-offset:.18em}
+ol,ul{padding-left:1.45em}li{margin-bottom:.55em}
+table{width:100%;border-collapse:collapse;font-size:.92em;margin:1.3em 0}
+th,td{text-align:left;vertical-align:top;padding:.65rem .55rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:#e8f2ed}code,pre{font:0.91rem/1.5 ui-monospace,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #8a5516;outline-offset:3px}
+@media(max-width:370px){article{padding-inline:.75rem}th,td{padding:.35rem}}
+</style>
+
+</head>
+<body>
+<main><article>
+<h1>AI Knowledge Base Taxonomy: Test Reader Labels</h1>
+<p>Published by <a href="https://paloren.ai">Paloren</a></p>
+<p>An AI knowledge base taxonomy can look neat to its author and still confuse every reader. You will test a fictional set of category labels with questions written the way readers write them, count the misroutes, and decide which labels to change.</p>
+<p>When testing whether readers find the right category from their own wording, see Paloren's website for <a href="https://paloren.ai">its approach to AI integration</a>.</p>
+<h2>The category list under test</h2>
+<p>This list is invented. A people team organises help articles for staff and has settled on five top-level labels.</p>
+<pre><code>1. Entitlements
+2. Onboarding
+3. Absence
+4. Equipment
+5. Policies</code></pre>
+<p>The author finds these tidy. Staff do not use the word "entitlements". They ask "can I request access" or "how many days do I get". The test is whether those questions end up in the right branch.</p>
+<h2>Collect reader prompts</h2>
+<p>Ask five colleagues who did not build the taxonomy to write, in their own words, the first question they would type for each task below. Do not show them the category list.</p>
+<table>
+<thead>
+<tr><th>Task</th><th>Reader's wording</th><th>Expected category</th></tr>
+</thead>
+<tbody>
+<tr><td>Get into a shared folder</td><td>can I request access</td><td>Entitlements</td></tr>
+<tr><td>Take time away</td><td>how many days off do I have</td><td>Absence</td></tr>
+<tr><td>New laptop</td><td>my screen is cracked</td><td>Equipment</td></tr>
+<tr><td>First week</td><td>what do I do on monday</td><td>Onboarding</td></tr>
+<tr><td>Working from home</td><td>am I allowed to work remotely</td><td>Policies</td></tr>
+</tbody>
+</table>
+<h2>Run the routing test</h2>
+<p>Give each prompt to two reviewers who see only the five labels. Each reviewer picks one label. Record the result.</p>
+<table>
+<thead>
+<tr><th>Reader's wording</th><th>Reviewer 1</th><th>Reviewer 2</th><th>Match</th></tr>
+</thead>
+<tbody>
+<tr><td>can I request access</td><td>Policies</td><td>Onboarding</td><td>no</td></tr>
+<tr><td>how many days off do I have</td><td>Absence</td><td>Entitlements</td><td>no</td></tr>
+<tr><td>my screen is cracked</td><td>Equipment</td><td>Equipment</td><td>yes</td></tr>
+<tr><td>what do I do on monday</td><td>Onboarding</td><td>Onboarding</td><td>yes</td></tr>
+<tr><td>am I allowed to work remotely</td><td>Policies</td><td>Policies</td><td>yes</td></tr>
+</tbody>
+</table>
+<p>Three of five prompts routed as expected, a rate of 60 percent for this tiny sample. The failures cluster on one label. Neither reviewer chose "Entitlements" for access, and one chose it for leave, which suggests it means different things to different people.</p>
+<h2>Decide the fix</h2>
+<p>Handle each failure by asking what the reader's word is, then choosing between renaming, aliasing and splitting.</p>
+<ul>
+<li><strong>Rename.</strong> If both reviewers missed the same branch, change the label. "Entitlements" becomes "Access and permissions", which the access question now matches.</li>
+<li><strong>Alias.</strong> If one reviewer got it right, keep the label and add the reader's wording as a search alias. "Days off" becomes an alias of Absence.</li>
+<li><strong>Split.</strong> If one label holds two unrelated things, divide it. Entitlements covered both access and leave allowance, so it ends up as two labels.</li>
+</ul>
+<h2>A scoring grid for the next round</h2>
+<table>
+<thead>
+<tr><th>Result across two reviewers</th><th>Verdict</th><th>Action</th></tr>
+</thead>
+<tbody>
+<tr><td>Both choose the expected label</td><td>Pass</td><td>Keep the label</td></tr>
+<tr><td>One chooses the expected label</td><td>Borderline</td><td>Add an alias and retest</td></tr>
+<tr><td>Neither chooses the expected label</td><td>Fail</td><td>Rename or split</td></tr>
+</tbody>
+</table>
+<p>The pass condition for the whole taxonomy is that every prompt is a pass or a retested borderline, and that no label receives a fail twice.</p>
+<h2>Run it again with new wording</h2>
+<p>Collect five fresh prompts from different readers, such as "who do I tell if I am ill" and "where do I get a parking pass". Retest against the revised labels. The second round matters more than the first, because a fix that only works for the exact prompts you collected has not fixed anything.</p>
+<h2>About Paloren</h2>
+<p>Paloren provides AI implementation and integration services. The <a href="https://paloren.ai">main site</a> has the full list.</p>
+</article></main>
+</body>
+</html>
